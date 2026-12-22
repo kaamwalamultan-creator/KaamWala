@@ -1,0 +1,23 @@
+
+{
+  "id": "./",
+  "name": "KaamWala Pakistan",
+  "short_name": "KaamWala",
+  "description": "Pakistan's online worker and customer marketplace.",
+  "lang": "ur",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4f7f5",
+  "theme_color": "#123c32",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
