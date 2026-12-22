@@ -1,1 +1,244 @@
 
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#123c32">
+<title>KaamWala - کام والا</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f4f7f5;color:#172b25}
+header{background:#123c32;color:white;padding:20px 17px 25px;border-radius:0 0 25px 25px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:bold}
+.logo span{color:#f6c84b}
+.small{font-size:12px;color:#d4e6dc}
+h1{font-size:23px;margin:22px 0 8px}
+.search{display:flex;background:white;border-radius:12px;padding:5px;margin-top:18px}
+.search input{flex:1;border:0;padding:12px;outline:none;min-width:0}
+.search button{background:#e9b934;border:0;border-radius:9px;padding:10px 17px;font-weight:bold}
+.container{padding:17px;max-width:750px;margin:auto}
+.section-title{font-size:18px;font-weight:bold;margin:22px 0 13px}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cat{background:white;border:1px solid #e8eee9;border-radius:13px;padding:13px 4px;text-align:center;cursor:pointer;font-size:12px}
+.cat b{display:block;font-size:25px;margin-bottom:8px}
+.cat:active,.cat.active{border:2px solid #16845d;background:#e8f5ed}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.action{border:0;border-radius:13px;padding:17px 8px;font-weight:bold;font-size:14px;cursor:pointer}
+.worker{background:#123c32;color:white}
+.customer{background:#e9b934;color:#263b2e}
+.card{background:white;border:1px solid #e8eee9;border-radius:14px;padding:14px;margin-bottom:12px}
+.profile{display:flex;gap:12px;align-items:center}
+.avatar{width:54px;height:54px;border-radius:50%;background:#e2efe7;display:grid;place-items:center;font-size:27px;flex-shrink:0}
+.profile h3{margin:0 0 6px;font-size:16px}
+.muted{font-size:12px;color:#718078}
+.price{color:#16845d;font-weight:bold;margin-top:7px}
+.btn{background:#123c32;color:white;border:0;padding:11px 15px;border-radius:9px;cursor:pointer}
+.btn2{background:#e9b934;color:#18392e;border:0;padding:11px 15px;border-radius:9px;cursor:pointer}
+.full{width:100%;margin-top:10px}
+input,select,textarea{font:inherit}
+.field{width:100%;padding:13px;border:1px solid #dce5df;border-radius:9px;margin:7px 0 13px;background:white}
+label{font-size:13px;font-weight:bold}
+.page{display:none}
+.page.show{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #e1e9e3;display:flex;justify-content:space-around;padding:10px 2px calc(10px + env(safe-area-inset-bottom));z-index:5}
+nav button{border:0;background:none;color:#66766d;font-size:11px;cursor:pointer}
+nav b{display:block;font-size:21px;margin-bottom:4px}
+nav button.active{color:#13845b}
+main{padding-bottom:85px}
+.notice{background:#fff6dc;padding:12px;border-radius:10px;font-size:12px;line-height:1.7}
+.empty{text-align:center;padding:25px;color:#748078}
+footer{text-align:center;padding:20px;color:#849087;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="top">
+<div class="logo">کام<span>Wala</span></div>
+<div class="small">پاکستان کا اپنا روزگار پلیٹ فارم 🇵🇰</div>
+</div>
+<h1>آپ کا کام، آپ کے شہر میں!</h1>
+<div class="small">اچھا کاریگر تلاش کریں یا اپنے ہنر سے روزگار حاصل کریں۔</div>
+<div class="search">
+<input id="searchInput" placeholder="مثلاً الیکٹریشن، پلمبر، مستری">
+<button onclick="searchWorkers()">تلاش</button>
+</div>
+</header>
+
+<div class="container">
+
+<section id="home" class="page show">
+<div class="section-title">آپ کیا کرنا چاہتے ہیں؟</div>
+<div class="actions">
+<button class="action worker" onclick="showPage('register')">👷‍♂️<br>میں ورکر ہوں<br>رجسٹریشن کریں</button>
+<button class="action customer" onclick="showPage('workers')">🔍<br>مجھے کاریگر چاہیے<br>تلاش کریں</button>
+</div>
+
+<div class="section-title">کام کی کیٹیگریز</div>
+<div class="categories">
+<div class="cat" onclick="categorySearch('الیکٹریشن')"><b>⚡</b>الیکٹریشن</div>
+<div class="cat" onclick="categorySearch('پلمبر')"><b>🔧</b>پلمبر</div>
+<div class="cat" onclick="categorySearch('مستری')"><b>🧱</b>مستری</div>
+<div class="cat" onclick="categorySearch('کارپینٹر')"><b>🪚</b>کارپینٹر</div>
+<div class="cat" onclick="categorySearch('پینٹر')"><b>🎨</b>پینٹر</div>
+<div class="cat" onclick="categorySearch('مکینک')"><b>🔩</b>مکینک</div>
+<div class="cat" onclick="categorySearch('ڈرائیور')"><b>🚗</b>ڈرائیور</div>
+<div class="cat" onclick="categorySearch('دیگر')"><b>🛠️</b>دیگر کام</div>
+</div>
+
+<div class="section-title">KaamWala کیوں استعمال کریں؟</div>
+<div class="card">
+<p>✅ اپنے علاقے کے کاریگر تلاش کریں۔</p>
+<p>✅ ورکرز کے لیے روزگار کے مواقع۔</p>
+<p>✅ براہ راست رابطہ، بغیر لازمی فیس۔</p>
+<p>✅ پاکستان بھر میں کام کرنے کا منصوبہ۔</p>
+</div>
+<div class="notice">ابتدائی مرحلے میں بنیادی ورکر اور کسٹمر اکاؤنٹس مفت ہوں گے۔</div>
+</section>
+
+<section id="register" class="page">
+<div class="section-title">👷 ورکر رجسٹریشن</div>
+<div class="card">
+<form id="workerForm">
+<label>مکمل نام</label>
+<input class="field" id="wname" required placeholder="اپنا نام لکھیں">
+<label>موبائل نمبر</label>
+<input class="field" id="wphone" required type="tel" placeholder="03XXXXXXXXX">
+<label>آپ کا ہنر</label>
+<select class="field" id="wskill" required>
+<option value="">ہنر منتخب کریں</option>
+<option>الیکٹریشن</option><option>پلمبر</option>
+<option>مستری</option><option>کارپینٹر</option>
+<option>پینٹر</option><option>مکینک</option>
+<option>ڈرائیور</option><option>دیگر</option>
+</select>
+<label>شہر</label>
+<input class="field" id="wcity" required placeholder="مثلاً ملتان">
+<label>تجربہ</label>
+<select class="field" id="wexp">
+<option>نیا کام سیکھا ہے</option>
+<option>1 سے 3 سال</option><option>3 سے 5 سال</option><option>5 سال سے زیادہ</option>
+</select>
+<label>اپنے کام کی تفصیل</label>
+<textarea class="field" id="wdetail" rows="3" placeholder="اپنے تجربے کے بارے میں بتائیں"></textarea>
+<button class="btn full" type="submit">ورکر پروفائل بنائیں</button>
+</form>
+</div>
+</section>
+
+<section id="workers" class="page">
+<div class="section-title">🔍 کاریگر تلاش کریں</div>
+<input class="field" id="filter" placeholder="ہنر یا شہر لکھیں" oninput="renderWorkers()">
+<div id="workerList"></div>
+</section>
+
+<section id="customer" class="page">
+<div class="section-title">👤 کسٹمر رجسٹریشن</div>
+<div class="card">
+<form id="customerForm">
+<label>آپ کا نام</label>
+<input class="field" id="cname" required placeholder="مکمل نام">
+<label>موبائل نمبر</label>
+<input class="field" id="cphone" required type="tel" placeholder="03XXXXXXXXX">
+<label>شہر</label>
+<input class="field" id="ccity" required placeholder="اپنا شہر">
+<button class="btn full" type="submit">کسٹمر اکاؤنٹ بنائیں</button>
+</form>
+</div>
+</section>
+
+<section id="about" class="page">
+<div class="section-title">KaamWala کے بارے میں</div>
+<div class="card">
+<h2>کام والا 🇵🇰</h2>
+<p>پاکستان کا آن لائن ورکر اور کسٹمر مارکیٹ پلیس۔</p>
+<p>ہمارا مقصد ہنرمند لوگوں کو کام دلانا اور لوگوں کو اچھے کاریگر تلاش کرنے میں مدد دینا ہے۔</p>
+<p>بنیادی سہولیات مفت رکھنے کا منصوبہ ہے۔</p>
+</div>
+<div class="notice">KaamWala — آپ کا ہنر، آپ کا روزگار!</div>
+</section>
+
+<footer>© 2026 KaamWala Pakistan</footer>
+</div>
+</main>
+
+<nav>
+<button class="active" onclick="showPage('home',this)"><b>⌂</b>ہوم</button>
+<button onclick="showPage('workers',this)"><b>🔍</b>کاریگر</button>
+<button onclick="showPage('register',this)"><b>👷</b>ورکر</button>
+<button onclick="showPage('customer',this)"><b>👤</b>کسٹمر</button>
+<button onclick="showPage('about',this)"><b>ℹ️</b>معلومات</button>
+</nav>
+
+<script>
+let workers = JSON.parse(localStorage.getItem('kw_workers') || '[]');
+
+function showPage(id,button){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('show'));
+document.getElementById(id).classList.add('show');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+if(button) button.classList.add('active');
+if(id==='workers') renderWorkers();
+window.scrollTo(0,0);
+}
+
+function renderWorkers(){
+let q=(document.getElementById('filter').value||'').toLowerCase();
+let list=workers.filter(w=>(w.name+' '+w.skill+' '+w.city).toLowerCase().includes(q));
+document.getElementById('workerList').innerHTML=list.length?list.map(w=>`
+<div class="card">
+<div class="profile">
+<div class="avatar">👷</div>
+<div><h3>${safe(w.name)}</h3>
+<div class="muted">${safe(w.skill)} • ${safe(w.city)}</div>
+<div class="muted">تجربہ: ${safe(w.exp)}</div></div>
+</div>
+${w.detail?'<p class="muted">'+safe(w.detail)+'</p>':''}
+<button class="btn full" onclick="contact('${safe(w.phone)}')">رابطہ کریں</button>
+</div>`).join(''):'<div class="empty">ابھی کوئی ورکر موجود نہیں۔ ورکر رجسٹریشن کریں۔</div>';
+}
+
+function safe(v){
+return String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function contact(phone){location.href='tel:'+phone;}
+function searchWorkers(){
+document.getElementById('filter').value=document.getElementById('searchInput').value;
+showPage('workers');
+renderWorkers();
+}
+function categorySearch(s){
+document.getElementById('filter').value=s;
+showPage('workers');
+renderWorkers();
+}
+
+document.getElementById('workerForm').addEventListener('submit',e=>{
+e.preventDefault();
+let w={
+name:wname.value.trim(),phone:wphone.value.trim(),
+skill:wskill.value,city:wcity.value.trim(),
+exp:wexp.value,detail:wdetail.value.trim()
+};
+workers.push(w);
+localStorage.setItem('kw_workers',JSON.stringify(workers));
+e.target.reset();
+alert('آپ کا ڈیمو ورکر پروفائل بن گیا ہے۔');
+showPage('workers');
+});
+
+document.getElementById('customerForm').addEventListener('submit',e=>{
+e.preventDefault();
+localStorage.setItem('kw_customer',JSON.stringify({
+name:cname.value,phone:cphone.value,city:ccity.value
+}));
+alert('کسٹمر کی معلومات اس ڈیوائس پر محفوظ ہوگئیں۔');
+e.target.reset();
+showPage('home');
+});
+</script>
+</body>
+</html>
+
